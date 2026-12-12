@@ -37,11 +37,11 @@ public abstract class ChunkMap_Mixin {
     }
 
     @Inject(method = "lambda$scheduleUnload$0(Lnet/minecraft/server/level/ChunkHolder;Ljava/util/concurrent/CompletableFuture;J)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;unload(Lnet/minecraft/world/level/chunk/LevelChunk;)V"))
-    public void footprint$clearEntitiesWhenUnloadingUnsavedChunk(ChunkHolder chunkHolder, CompletableFuture<?> completableFuture, long l, CallbackInfo ci, @Local(name = "levelChunk") LevelChunk levelChunk) {
+    public void footprint$clearEntitiesWhenUnloadingUnsavedChunk(ChunkHolder chunkHolder, CompletableFuture<?> saveSyncFuture, long l, CallbackInfo ci, @Local(name = "levelChunk") LevelChunk levelChunk) {
 
         if (levelChunk.getInhabitedTime() < FootprintConfigs.MIN_INHABITED_TIME
                 && !((IChunkWithForcedSave) levelChunk).footprint$isForceSave()) {
-            ((PersistentEntitySectionManager_Accessor) ((ServerLevel_Accessor) this.level).getEntityManager()).footprint$getPermanentStorage().storeEntities(new ChunkEntities<>(ChunkPos.unpack(l), ImmutableList.of()));
+            ((PersistentEntitySectionManager_Accessor) ((ServerLevel_Accessor) this.level).getEntityManagerNotTesting()).footprint$getPermanentStorage().storeEntities(new ChunkEntities<>(ChunkPos.unpack(l), ImmutableList.of()));
         }
 
     }

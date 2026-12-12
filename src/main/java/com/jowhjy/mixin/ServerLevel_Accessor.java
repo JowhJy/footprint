@@ -8,6 +8,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(ServerLevel.class)
 public interface ServerLevel_Accessor {
-    @Accessor
-    PersistentEntitySectionManager<Entity> getEntityManager();
+    @Accessor("entityManager")
+    PersistentEntitySectionManager<Entity> getEntityManagerNotTesting();
 }

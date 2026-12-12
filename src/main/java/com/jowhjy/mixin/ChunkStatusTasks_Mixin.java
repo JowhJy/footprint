@@ -21,9 +21,9 @@ public class ChunkStatusTasks_Mixin {
 
 
     @Inject(method = "generateSpawn", at = @At("RETURN"))
-    private static void footprint$clearEntitiesWhenGeneratingEntities(WorldGenContext worldGenContext, ChunkStep chunkStep, StaticCache2D<GenerationChunkHolder> staticCache2D, ChunkAccess chunkAccess, CallbackInfoReturnable<CompletableFuture<ChunkAccess>> cir)
+    private static void footprint$clearEntitiesWhenGeneratingEntities(WorldGenContext context, ChunkStep step, StaticCache2D<GenerationChunkHolder> chunks, ChunkAccess chunk, CallbackInfoReturnable<CompletableFuture<ChunkAccess>> cir)
     {
-        ((PersistentEntitySectionManager_Accessor)((ServerLevel_Accessor)worldGenContext.level()).getEntityManager()).footprint$getPermanentStorage().storeEntities(new ChunkEntities<>(chunkAccess.getPos(), ImmutableList.of()));
+        ((PersistentEntitySectionManager_Accessor)((ServerLevel_Accessor) context.level()).getEntityManagerNotTesting()).footprint$getPermanentStorage().storeEntities(new ChunkEntities<>(chunk.getPos(), ImmutableList.of()));
 
     }
 }
